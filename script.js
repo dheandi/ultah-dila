@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
 
-    
+
 
     // --- Initialize AOS (Animate on Scroll) ---
     AOS.init({
@@ -122,6 +122,20 @@ document.addEventListener('DOMContentLoaded', function () {
         createPetals();
         animate();
     }
+
+    const music = document.getElementById('bg-music');
+    const btn = document.getElementById('music-btn');
+
+    btn.addEventListener('click', () => {
+        if (music.paused) {
+            music.play();
+            btn.textContent = '⏸️'; // ganti icon jadi pause
+        } else {
+            music.pause();
+            btn.textContent = '▶️'; // ganti icon jadi play
+        }
+    });
+
 
     window.addEventListener('load', () => {
         const music = document.getElementById('bg-music');
